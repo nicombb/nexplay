@@ -3,361 +3,521 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEXPLAY | Gaming Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXPLAY - Games</title>
+
 <style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 :root {
-  --bg:#090a12;
-  --panel:#121421;
-  --card:#191c2d;
-  --purple:#8b5cf6;
-  --text:#f7f7ff;
-  --muted:#9ca3b8;
+  --bg: #080914;
+  --panel: #13152a;
+  --purple: #9333ea;
+  --blue: #3b82f6;
+  --text: #ffffff;
+  --muted: #a6a8c0;
 }
-* {box-sizing:border-box}
+
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
 }
+
 header {
-  height:75px;
-  padding:0 6%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  background:#10111c;
-  border-bottom:1px solid #25253a;
-  position:sticky;
-  top:0;
-  z-index:10;
+  height: 76px;
+  padding: 0 7%;
+  background: #101124;
+  border-bottom: 1px solid #292744;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 20;
 }
+
 .logo {
-  font-size:26px;
-  font-weight:900;
-  letter-spacing:2px;
+  font-size: 29px;
+  font-weight: 1000;
+  letter-spacing: 2px;
 }
-.logo span {color:var(--purple)}
-.header-right {color:var(--muted);font-size:13px}
-main {max-width:1450px;margin:auto;padding:35px 5%}
+
+.logo span {
+  color: #a855f7;
+}
+
+.header-label {
+  color: #b6a4ff;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+main {
+  max-width: 1400px;
+  padding: 35px 5%;
+  margin: auto;
+}
+
 .hero {
-  padding:35px;
-  border-radius:22px;
-  background:linear-gradient(120deg,#251344,#15182d 65%,#101a31);
-  margin-bottom:30px;
+  background:
+    radial-gradient(circle at 80% 20%,#5b21b6 0,transparent 35%),
+    linear-gradient(120deg,#16113a,#131a36,#10152b);
+  border: 1px solid #45317b;
+  padding: 65px 35px;
+  border-radius: 25px;
+  text-align: center;
+  margin-bottom: 35px;
+  overflow: hidden;
 }
-.hero h1 {font-size:clamp(30px,5vw,48px);margin:0 0 10px}
-.hero p {color:#c3b8df;line-height:1.5}
-.hero .accent {color:#b99aff}
+
+.hero .small {
+  color: #c4a5ff;
+  letter-spacing: 4px;
+  font-weight: bold;
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(38px,7vw,70px);
+  font-weight: 1000;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  background: linear-gradient(90deg,#c084fc,#60a5fa);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: #c4c6dd;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.main-button {
+  background: linear-gradient(100deg,#9333ea,#4f46e5);
+  color: white;
+  border: none;
+  padding: 18px 34px;
+  border-radius: 13px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 7px 30px #7c3aed55;
+  transition: .2s;
+}
+
+.main-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 40px #7c3aed88;
+}
+
+#library {
+  display: none;
+}
+
+.library-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.library-top h2 {
+  font-size: 27px;
+}
+
+.back-button {
+  background: #22213c;
+  color: white;
+  border: 1px solid #49406c;
+  border-radius: 9px;
+  padding: 11px 16px;
+  cursor: pointer;
+}
+
 .search {
-  width:100%;
-  padding:16px 18px;
-  border-radius:12px;
-  border:1px solid #303047;
-  background:#171927;
-  color:white;
-  font-size:16px;
-  outline:none;
-  margin:15px 0 20px;
+  width: 100%;
+  background: #17192e;
+  color: white;
+  border: 1px solid #343452;
+  border-radius: 13px;
+  padding: 17px;
+  font-size: 16px;
+  outline: none;
+  margin-bottom: 25px;
 }
-.search:focus {border-color:var(--purple)}
-.filters {
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin-bottom:28px;
+
+.search:focus {
+  border-color: #9333ea;
 }
-.filter {
-  border:1px solid #34344c;
-  background:#171927;
-  color:#c5c5d5;
-  padding:10px 16px;
-  border-radius:30px;
-  cursor:pointer;
+
+.game-count {
+  color: #a7a8c4;
+  font-size: 13px;
+  margin-bottom: 17px;
 }
-.filter.active,.filter:hover {
-  background:var(--purple);
-  color:white;
-  border-color:var(--purple);
-}
-.section-heading {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin:25px 0 17px;
-}
-.section-heading h2 {font-size:22px}
-#count {color:var(--muted);font-size:13px}
+
 .games {
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
-  gap:17px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(175px,1fr));
+  gap: 17px;
 }
+
 .game {
-  background:var(--card);
-  border:1px solid #282a3d;
-  border-radius:15px;
-  overflow:hidden;
-  cursor:pointer;
-  transition:.2s;
+  background: var(--panel);
+  border: 1px solid #292943;
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: .2s;
 }
+
 .game:hover {
-  transform:translateY(-5px);
-  border-color:var(--purple);
+  transform: translateY(-6px);
+  border-color: #a855f7;
 }
-.thumb {
-  height:125px;
-  display:grid;
-  place-items:center;
-  font-size:55px;
-  background:linear-gradient(135deg,#282044,#18223b);
+
+.game-image {
+  height: 135px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  background: linear-gradient(135deg,#33205b,#1b3763);
 }
-.game-info {padding:13px}
-.game-info h3 {font-size:16px;margin:0 0 7px}
-.game-info p {font-size:12px;color:var(--muted);margin:0}
-.tag {
-  display:inline-block;
-  margin-top:10px;
-  font-size:10px;
-  color:#c4a8ff;
-  background:#30204c;
-  padding:5px 9px;
-  border-radius:20px;
+
+.game-info {
+  padding: 14px;
 }
-.empty {
-  color:var(--muted);
-  padding:40px;
-  text-align:center;
-  grid-column:1/-1;
+
+.game-info h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
 }
+
+.game-info p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.play-label {
+  display: inline-block;
+  background: #35205b;
+  color: #d8b4fe;
+  font-size: 10px;
+  padding: 6px 9px;
+  border-radius: 20px;
+  margin-top: 11px;
+}
+
 #player {
-  display:none;
-  background:#111321;
-  border:1px solid #343047;
-  border-radius:17px;
-  overflow:hidden;
-  margin-bottom:30px;
+  display: none;
+  border: 1px solid #3c3263;
+  background: #121426;
+  border-radius: 17px;
+  overflow: hidden;
+  margin-top: 25px;
 }
-.player-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  padding:14px;
+
+.player-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
-.player-top h2 {font-size:17px;margin:0}
-.controls {display:flex;gap:8px;flex-wrap:wrap}
-.controls button {
-  background:#29233f;
-  color:white;
-  border:1px solid #514077;
-  padding:10px 13px;
-  border-radius:8px;
-  cursor:pointer;
+
+.player-header h2 {
+  font-size: 18px;
 }
-.controls button:hover {background:var(--purple)}
-#gameFrame {
-  display:block;
-  width:100%;
-  height:70vh;
-  min-height:400px;
-  border:0;
-  background:#080910;
+
+.player-controls {
+  display: flex;
+  gap: 8px;
 }
-#playerMessage {
-  padding:20px;
-  color:#b8b8ca;
-  line-height:1.6;
-  text-align:center;
-  display:none;
+
+.player-controls button {
+  background: #30234d;
+  color: white;
+  border: 1px solid #624493;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
 }
+
+iframe {
+  display: block;
+  width: 100%;
+  height: 70vh;
+  min-height: 400px;
+  border: none;
+  background: #080914;
+}
+
+.player-note {
+  text-align: center;
+  padding: 16px;
+  color: #aaaac0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.empty {
+  color: #aaaac0;
+  padding: 35px;
+  grid-column: 1/-1;
+  text-align: center;
+}
+
 footer {
-  padding:35px;
-  text-align:center;
-  color:#77798e;
-  border-top:1px solid #242438;
-  margin-top:50px;
-  font-size:13px;
+  border-top: 1px solid #292744;
+  color: #888aa8;
+  text-align: center;
+  padding: 35px;
+  margin-top: 60px;
+  font-size: 12px;
 }
+
 @media(max-width:600px) {
-  main {padding:20px 4%}
-  .hero {padding:23px}
-  .games {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .thumb {height:105px}
-  #gameFrame {height:65vh;min-height:350px}
+  header {padding: 0 5%}
+  .header-label {font-size: 9px}
+  main {padding: 22px 4%}
+  .hero {padding: 45px 18px}
+  .games {grid-template-columns: repeat(2,minmax(0,1fr));gap: 10px}
+  .game-image {height: 105px}
+  iframe {height: 65vh;min-height: 350px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <div class="logo">NEX<span>PLAY</span></div>
-  <div class="header-right">YOUR GAMING HUB 🎮</div>
+  <div class="header-label">THE GAMING ZONE</div>
 </header>
 
 <main>
-  <div class="hero">
-    <h1>PLAY <span class="accent">WITHOUT LIMITS.</span></h1>
-    <p>Discover games, explore new worlds, and find your next favorite.</p>
-    <strong>Welcome to NexPlay.</strong>
+
+<section class="hero" id="home">
+  <div class="small">WELCOME TO THE NEXT LEVEL</div>
+  <h1>READY TO <span>PLAY?</span></h1>
+  <p>Your gaming destination. Discover something awesome.</p>
+  <button class="main-button" onclick="showLibrary()">
+    🎮 COOL MATH GAMES
+  </button>
+</section>
+
+<section id="library">
+
+  <div class="library-top">
+    <h2>🎮 Game Library</h2>
+    <button class="back-button" onclick="showHome()">← Home</button>
   </div>
 
-  <div id="library">
-    <input id="search" class="search"
-      placeholder="🔎 Search for a game..."
-      autocomplete="off">
+  <input
+    class="search"
+    id="search"
+    placeholder="🔎 Search for a game..."
+    autocomplete="off">
 
-    <div class="filters" id="filters"></div>
+  <div class="game-count" id="count"></div>
 
-    <div class="section-heading">
-      <h2>Explore Games</h2>
-      <span id="count"></span>
+  <div class="games" id="games"></div>
+
+</section>
+
+<section id="player">
+  <div class="player-header">
+    <h2 id="playingTitle">Now Playing</h2>
+    <div class="player-controls">
+      <button onclick="backToLibrary()">← Back</button>
+      <button onclick="openOfficial()">↗ Website</button>
+      <button onclick="goFullscreen()">⛶</button>
     </div>
-
-    <div class="games" id="games"></div>
   </div>
 
-  <section id="player">
-    <div class="player-top">
-      <h2 id="gameTitle">Now Playing</h2>
-      <div class="controls">
-        <button onclick="goBack()">← Back</button>
-        <button onclick="openOfficial()">Official site ↗</button>
-        <button onclick="fullscreen()">⛶ Fullscreen</button>
-      </div>
-    </div>
-    <iframe id="gameFrame"
-      title="Game player"
-      allow="fullscreen; autoplay; gamepad; pointer-lock"
-      allowfullscreen></iframe>
-    <div id="playerMessage">
-      If the game doesn't load, its website may prohibit embedding.
-      You can try its official website using the button above.
-    </div>
-  </section>
+  <iframe id="frame"
+    title="Game player"
+    allowfullscreen
+    allow="fullscreen; autoplay; gamepad; pointer-lock">
+  </iframe>
+
+  <div class="player-note">
+    Some official game websites prevent embedding.
+    If a game does not load, try its Website button.
+  </div>
+</section>
+
 </main>
 
 <footer>
-  NEXPLAY © 2026 · YOUR GAMES. YOUR WORLD.
+  NEXPLAY © 2026 · BUILT FOR GAMERS
 </footer>
 
 <script>
 
-// ADD YOUR OWN GAMES HERE!
-// Each game needs a name, category, emoji and official URL.
-// Only use embed URLs when the game provider permits it.
+// ====================================
+// ADD YOUR GAMES IN THIS LIST
+// ====================================
 
-const gamesList = [
- {name:"2048",category:"Puzzle",icon:"🧩",url:"https://2048game.com/"},
- {name:"Slither.io",category:"Arcade",icon:"🐍",url:"https://slither.io/"},
- {name:"Agar.io",category:"Arcade",icon:"🔵",url:"https://agar.io/"},
- {name:"Chess",category:"Puzzle",icon:"♟️",url:"https://www.chess.com/"},
- {name:"Roblox",category:"Multiplayer",icon:"🧱",url:"https://www.roblox.com/"},
- {name:"Krunker",category:"Action",icon:"🎯",url:"https://krunker.io/"},
- {name:"GeoGuessr",category:"Puzzle",icon:"🌎",url:"https://www.geoguessr.com/"},
- {name:"Tetris",category:"Puzzle",icon:"🟪",url:"https://tetris.com/play-tetris"},
- {name:"Wordle",category:"Puzzle",icon:"🔤",url:"https://www.nytimes.com/games/wordle/index.html"},
- {name:"Little Alchemy 2",category:"Puzzle",icon:"🧪",url:"https://littlealchemy2.com/"},
- {name:"Cookie Clicker",category:"Arcade",icon:"🍪",url:"https://orteil.dashnet.org/cookieclicker/"},
- {name:"Chess Online",category:"Strategy",icon:"♟️",url:"https://lichess.org/"},
- {name:"Cool Math Games",category:"Arcade",icon:"➗",url:"https://www.coolmathgames.com/"},
- {name:"Poki",category:"Arcade",icon:"🎮",url:"https://poki.com/"},
- {name:"Scratch Games",category:"Arcade",icon:"🐱",url:"https://scratch.mit.edu/"}
+const games = [
+
+ {name:"2048",icon:"🧩",url:"https://2048game.com/"},
+ {name:"Slither.io",icon:"🐍",url:"https://slither.io/"},
+ {name:"Agar.io",icon:"🔵",url:"https://agar.io/"},
+ {name:"Roblox",icon:"🧱",url:"https://www.roblox.com/"},
+ {name:"Krunker",icon:"🎯",url:"https://krunker.io/"},
+ {name:"Chess",icon:"♟️",url:"https://www.chess.com/"},
+ {name:"Cool Math Games",icon:"➗",url:"https://www.coolmathgames.com/"},
+ {name:"Poki",icon:"🎮",url:"https://poki.com/"},
+ {name:"Tetris",icon:"🟪",url:"https://tetris.com/play-tetris"},
+ {name:"Cookie Clicker",icon:"🍪",url:"https://orteil.dashnet.org/cookieclicker/"},
+ {name:"Little Alchemy 2",icon:"🧪",url:"https://littlealchemy2.com/"},
+ {name:"Lichess",icon:"♟️",url:"https://lichess.org/"},
+ {name:"Wordle",icon:"🔤",url:"https://www.nytimes.com/games/wordle/index.html"},
+ {name:"GeoGuessr",icon:"🌎",url:"https://www.geoguessr.com/"},
+ {name:"Scratch",icon:"🐱",url:"https://scratch.mit.edu/"},
+
+ {name:"Moto X3M",icon:"🏍️",url:"https://www.coolmathgames.com/"},
+ {name:"Run 3",icon:"🏃",url:"https://www.coolmathgames.com/"},
+ {name:"Fireboy and Watergirl",icon:"🔥",url:"https://www.coolmathgames.com/"},
+ {name:"Papa's Pizzeria",icon:"🍕",url:"https://www.coolmathgames.com/"},
+ {name:"Chess Classic",icon:"♟️",url:"https://www.chess.com/"},
+ {name:"Checkers",icon:"🔴",url:"https://www.coolmathgames.com/"},
+ {name:"Bloxorz",icon:"🟦",url:"https://www.coolmathgames.com/"},
+ {name:"World's Hardest Game",icon:"💀",url:"https://www.coolmathgames.com/"},
+ {name:"Parking Fury",icon:"🚗",url:"https://www.coolmathgames.com/"},
+ {name:"Tiny Fishing",icon:"🎣",url:"https://www.coolmathgames.com/"},
+ {name:"Duck Life",icon:"🦆",url:"https://www.coolmathgames.com/"},
+ {name:"Slope",icon:"⛷️",url:"https://www.coolmathgames.com/"},
+ {name:"Basketball Stars",icon:"🏀",url:"https://www.coolmathgames.com/"},
+ {name:"Retro Bowl",icon:"🏈",url:"https://www.coolmathgames.com/"},
+ {name:"Drive Mad",icon:"🚙",url:"https://www.coolmathgames.com/"},
+ {name:"Papa's Burgeria",icon:"🍔",url:"https://www.coolmathgames.com/"},
+ {name:"Papa's Freezeria",icon:"🍦",url:"https://www.coolmathgames.com/"},
+ {name:"Papa's Taco Mia",icon:"🌮",url:"https://www.coolmathgames.com/"},
+ {name:"Chess Puzzles",icon:"🧠",url:"https://lichess.org/"},
+ {name:"Sudoku",icon:"🔢",url:"https://sudoku.com/"},
+ {name:"Solitaire",icon:"🃏",url:"https://solitaired.com/"},
+ {name:"Minesweeper",icon:"💣",url:"https://minesweeper.online/"},
+ {name:"Mahjong",icon:"🀄",url:"https://www.coolmathgames.com/"},
+ {name:"Crossword",icon:"📝",url:"https://www.coolmathgames.com/"},
+ {name:"Bubble Shooter",icon:"🫧",url:"https://www.coolmathgames.com/"},
+ {name:"Stack",icon:"📦",url:"https://www.coolmathgames.com/"},
+ {name:"Idle Breakout",icon:"🧱",url:"https://www.coolmathgames.com/"},
+ {name:"Eggy Car",icon:"🥚",url:"https://www.coolmathgames.com/"},
+ {name:"Worldguessr",icon:"🌍",url:"https://www.worldguessr.com/"},
+ {name:"Flappy Bird",icon:"🐦",url:"https://www.coolmathgames.com/"},
+ {name:"Dinosaur Game",icon:"🦖",url:"https://chromedino.com/"},
+ {name:"Pac-Man",icon:"🟡",url:"https://www.google.com/logos/2010/pacman10-i.html"},
+ {name:"Google Snake",icon:"🐍",url:"https://www.google.com/fbx?fbx=snake_arcade"},
+ {name:"Geometry Dash",icon:"🟩",url:"https://geometrydash.com/"},
+ {name:"A Dark Room",icon:"🌑",url:"https://adarkroom.doublespeakgames.com/"},
+ {name:"Townscaper",icon:"🏘️",url:"https://oskarstalberg.com/Townscaper/"},
+ {name:"Hextris",icon:"⬡",url:"https://hextris.io/"},
+ {name:"Quick Draw",icon:"✏️",url:"https://quickdraw.withgoogle.com/"},
+ {name:"The Wiki Game",icon:"📚",url:"https://www.thewikigame.com/"}
 ];
 
-let selectedCategory = "All";
+// ====================================
+// WEBSITE FUNCTIONS
+// ====================================
+
 let currentGame = null;
 
-const categories = [
- "All","Arcade","Action","Racing","Sports",
- "Puzzle","Strategy","Multiplayer","Adventure"
-];
-
-const gamesEl = document.getElementById("games");
-const searchEl = document.getElementById("search");
-
-function renderFilters() {
- document.getElementById("filters").innerHTML =
- categories.map(cat => `
- <button class="filter ${selectedCategory===cat?"active":""}"
- onclick="chooseCategory('${cat}')">${cat}</button>
- `).join("");
-}
-
-function renderGames() {
- const query = searchEl.value.toLowerCase();
-
- const results = gamesList.filter(game =>
- (selectedCategory==="All" || game.category===selectedCategory) &&
- game.name.toLowerCase().includes(query)
- );
-
- document.getElementById("count").textContent =
- results.length + " games";
-
- gamesEl.innerHTML = results.length ? results.map((game,index) => `
- <article class="game" onclick="playGame(${gamesList.indexOf(game)})">
-   <div class="thumb">${game.icon}</div>
-   <div class="game-info">
-     <h3>${game.name}</h3>
-     <p>${game.category}</p>
-     <span class="tag">OPEN GAME →</span>
-   </div>
- </article>
- `).join("") : '<div class="empty">No games found. Try another search.</div>';
-}
-
-function chooseCategory(cat) {
- selectedCategory = cat;
- renderFilters();
+function showLibrary() {
+ document.getElementById("home").style.display="none";
+ document.getElementById("library").style.display="block";
+ document.getElementById("player").style.display="none";
+ window.scrollTo(0,0);
  renderGames();
 }
 
-function playGame(index) {
- const game = gamesList[index];
- if (!game) return;
-
- currentGame = game;
- document.getElementById("library").style.display = "none";
- document.getElementById("player").style.display = "block";
- document.getElementById("gameTitle").textContent = game.name;
- document.getElementById("playerMessage").style.display = "block";
-
- const frame = document.getElementById("gameFrame");
- frame.src = "about:blank";
-
- // Attempt to load the official game website.
- // Sites that prohibit iframe embedding will not load.
- setTimeout(() => {
-   frame.src = game.url;
- },100);
-
- window.scrollTo({top:0,behavior:"smooth"});
+function showHome() {
+ document.getElementById("home").style.display="block";
+ document.getElementById("library").style.display="none";
+ document.getElementById("player").style.display="none";
+ window.scrollTo(0,0);
 }
 
-function goBack() {
- document.getElementById("gameFrame").src = "about:blank";
- document.getElementById("player").style.display = "none";
- document.getElementById("library").style.display = "block";
- currentGame = null;
- window.scrollTo({top:0,behavior:"smooth"});
+function renderGames() {
+ const query=document.getElementById("search").value.toLowerCase();
+
+ const results=games.filter(game =>
+ game.name.toLowerCase().includes(query)
+ );
+
+ document.getElementById("count").textContent=
+ results.length+" games available";
+
+ const container=document.getElementById("games");
+
+ if(!results.length) {
+  container.innerHTML='<div class="empty">No games found!</div>';
+  return;
+ }
+
+ container.innerHTML=results.map(game => `
+  <article class="game"
+    onclick="playGame(${games.indexOf(game)})">
+    <div class="game-image">${game.icon}</div>
+    <div class="game-info">
+      <h3>${game.name}</h3>
+      <p>Game</p>
+      <span class="play-label">PLAY NOW →</span>
+    </div>
+  </article>
+ `).join("");
+}
+
+function playGame(index) {
+ currentGame=games[index];
+
+ document.getElementById("home").style.display="none";
+ document.getElementById("library").style.display="none";
+ document.getElementById("player").style.display="block";
+
+ document.getElementById("playingTitle").textContent=currentGame.name;
+
+ const frame=document.getElementById("frame");
+ frame.src=currentGame.url;
+
+ window.scrollTo(0,0);
+}
+
+function backToLibrary() {
+ document.getElementById("frame").src="about:blank";
+ document.getElementById("player").style.display="none";
+ document.getElementById("library").style.display="block";
+ currentGame=null;
+ window.scrollTo(0,0);
 }
 
 function openOfficial() {
- if(currentGame) window.open(currentGame.url,"_blank","noopener");
+ if(currentGame) {
+  window.open(currentGame.url,"_blank","noopener");
+ }
 }
 
-function fullscreen() {
- const frame = document.getElementById("gameFrame");
+function goFullscreen() {
+ const frame=document.getElementById("frame");
  if(frame.requestFullscreen) frame.requestFullscreen();
 }
 
-searchEl.addEventListener("input",renderGames);
-
-renderFilters();
-renderGames();
+document.getElementById("search").addEventListener("input",renderGames);
 
 </script>
 </body>
